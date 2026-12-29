@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HK sentiment report, 2026-12-29</title>
+<style>
+:root {
+  --ink:#15191e; --muted:#6b7280; --line:#e3e6ea; --bg:#f6f7f9; --card:#ffffff;
+  --accent:#1f3a5f;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width:1120px; margin:0 auto; padding:32px 24px 64px; }
+header { border-bottom:2px solid var(--accent); padding-bottom:18px; margin-bottom:22px; }
+h1 { font-size:26px; margin:0 0 6px; letter-spacing:-0.2px; }
+h2 { font-size:17px; margin:34px 0 12px; }
+.sub { color:var(--muted); font-size:14px; }
+.badges { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+.badge { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; color:var(--muted); }
+.badge.live { border-color:#0f7b3f; color:#0f7b3f; background:#e6f4ea; }
+.badge.sample { border-color:#a15c00; color:#a15c00; background:#fff4e0; }
+.notice { border-left:4px solid #a15c00; background:#fff8ec; padding:12px 16px;
+  border-radius:4px; margin:18px 0; font-size:14px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.card .tk { font-size:12px; color:var(--muted); letter-spacing:0.4px; }
+.card .nm { font-weight:600; margin:2px 0 10px; font-size:15px; }
+.card .px { font-size:22px; font-weight:600; letter-spacing:-0.3px; }
+.card .chg { font-size:13px; margin-left:6px; }
+.card .meta { margin-top:10px; font-size:13px; color:var(--muted); display:flex;
+  justify-content:space-between; gap:8px; }
+table { width:100%; border-collapse:collapse; background:var(--card);
+  border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
+th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;
+  color:var(--muted); background:#fafbfc; padding:11px 12px; border-bottom:1px solid var(--line);
+  font-weight:600; }
+td { padding:12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+tr:last-child td { border-bottom:none; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+.gauge { position:relative; width:104px; height:16px; margin-bottom:2px; }
+.gauge-track { position:absolute; inset:0; top:6px; height:4px; border-radius:2px;
+  background:linear-gradient(90deg,#b42318,#e3e6ea 50%,#0f7b3f); opacity:0.85; }
+.gauge-mid { position:absolute; left:50%; top:2px; height:12px; width:1px; background:#c6cbd2; }
+.gauge-dot { position:absolute; top:2px; width:12px; height:12px; border-radius:50%;
+  background:#fff; border:2px solid var(--accent); transform:translateX(-50%); }
+.pos { display:flex; align-items:center; gap:6px; min-width:190px; margin-bottom:2px; }
+.pos-track { position:relative; flex:1; height:6px; border-radius:3px; background:#e3e6ea; }
+.pos-zone { position:absolute; inset:0; border-radius:3px;
+  background:linear-gradient(90deg,#dbe7f6,#f6e7c8); }
+.pos-dot { position:absolute; top:-4px; width:14px; height:14px; border-radius:50%;
+  background:#fff; border:2px solid var(--accent); transform:translateX(-50%); }
+.pos-edge { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.pill { font-size:12px; padding:3px 9px; border-radius:999px; font-weight:600;
+  text-transform:capitalize; }
+.up { color:#0f7b3f; } .down { color:#b42318; }
+.muted { color:var(--muted); }
+.detail { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; margin-bottom:12px; }
+.detail-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  flex-wrap:wrap; margin-bottom:10px; }
+.detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px; margin-top:14px; }
+.kv { font-size:13px; }
+.kv .k { color:var(--muted); font-size:12px; }
+.kv .v { font-variant-numeric:tabular-nums; font-weight:600; }
+.spark { display:block; }
+.notes { font-size:14px; }
+.notes li { margin-bottom:8px; }
+code { background:#eef0f3; padding:1px 5px; border-radius:4px; font-size:13px; }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Hong Kong Stock Exchange (HKEX): crowd sentiment and price context</h1>
+  <div class="sub">Five tickers, two social sources, 2026-12-11 to
+  2026-12-29. Sorted by mention count, then sentiment score.</div>
+  <div class="badges">
+    <span class="badge live">LIVE DATA</span>
+    <span class="badge">prices as of 2026-12-29</span>
+    <span class="badge">5 tickers</span>
+    <span class="badge">112 posts aligned</span>
+    <span class="badge">sentiment: vader</span>
+    <span class="badge">generated 2026-12-29T09:26:16+00:00</span>
+  </div>
+</header>
+
+<h2>At a glance</h2>
+<div class="cards"><div class="card"><div class="tk">0700.HK</div><div class="nm">Tencent Holdings</div><div><span class="px">348.20</span><span class="chg down">-1.02%</span><span class="muted" style="font-size:12px"> HKD</span></div><div class="meta"><span>39 mentions</span><span>fading</span></div></div><div class="card"><div class="tk">9988.HK</div><div class="nm">Alibaba Group</div><div><span class="px">80.90</span><span class="chg down">-0.37%</span><span class="muted" style="font-size:12px"> HKD</span></div><div class="meta"><span>20 mentions</span><span>improving</span></div></div><div class="card"><div class="tk">1810.HK</div><div class="nm">Xiaomi Corporation</div><div><span class="px">23.98</span><span class="chg up">+0.17%</span><span class="muted" style="font-size:12px"> HKD</span></div><div class="meta"><span>20 mentions</span><span>improving</span></div></div><div class="card"><div class="tk">1299.HK</div><div class="nm">AIA Group</div><div><span class="px">73.15</span><span class="chg up">+0.34%</span><span class="muted" style="font-size:12px"> HKD</span></div><div class="meta"><span>17 mentions</span><span>improving</span></div></div><div class="card"><div class="tk">3690.HK</div><div class="nm">Meituan</div><div><span class="px">68.80</span><span class="chg down">-1.43%</span><span class="muted" style="font-size:12px"> HKD</span></div><div class="meta"><span>16 mentions</span><span>improving</span></div></div></div>
+
+<h2>Signals by ticker</h2>
+<table>
+  <tr>
+    <th class="num">#</th><th>Ticker</th><th class="num">Price</th>
+    <th>3-day sentiment</th><th>Direction</th><th>Position in range</th>
+    <th class="num">Mentions</th><th class="num">Support</th><th class="num">Resistance</th>
+  </tr>
+  <tr><td class="num">1</td><td><strong>0700.HK</strong><br><span class="muted" style="font-size:12px">Tencent Holdings</span></td><td class="num">348.20</td><td><div class="gauge" title="sentiment score"><div class="gauge-track"></div><div class="gauge-mid"></div><div class="gauge-dot" style="left:46.3%"></div></div><span class="muted" style="font-size:12px">-0.073</span></td><td><span class="pill" style="color:#5b6470;background:#eef0f3">neutral</span></td><td><div class="pos"><span class="pos-edge">334.20</span><div class="pos-track"><div class="pos-zone"></div><div class="pos-dot" style="left:41.4%"></div></div><span class="pos-edge">368.00</span></div><span class="muted" style="font-size:12px">mid range (41% of range)</span></td><td class="num">39</td><td class="num">334.20</td><td class="num">368.00</td></tr><tr><td class="num">2</td><td><strong>9988.HK</strong><br><span class="muted" style="font-size:12px">Alibaba Group</span></td><td class="num">80.90</td><td><div class="gauge" title="sentiment score"><div class="gauge-track"></div><div class="gauge-mid"></div><div class="gauge-dot" style="left:73.2%"></div></div><span class="muted" style="font-size:12px">+0.463</span></td><td><span class="pill" style="color:#0f7b3f;background:#e6f4ea">bullish</span></td><td><div class="pos"><span class="pos-edge">80.30</span><div class="pos-track"><div class="pos-zone"></div><div class="pos-dot" style="left:7.9%"></div></div><span class="pos-edge">87.90</span></div><span class="muted" style="font-size:12px">near support (8% of range)</span></td><td class="num">20</td><td class="num">80.30</td><td class="num">87.90</td></tr><tr><td class="num">3</td><td><strong>1810.HK</strong><br><span class="muted" style="font-size:12px">Xiaomi Corporation</span></td><td class="num">23.98</td><td><div class="gauge" title="sentiment score"><div class="gauge-track"></div><div class="gauge-mid"></div><div class="gauge-dot" style="left:71.9%"></div></div><span class="muted" style="font-size:12px">+0.437</span></td><td><span class="pill" style="color:#0f7b3f;background:#e6f4ea">bullish</span></td><td><div class="pos"><span class="pos-edge">23.56</span><div class="pos-track"><div class="pos-zone"></div><div class="pos-dot" style="left:16.2%"></div></div><span class="pos-edge">26.16</span></div><span class="muted" style="font-size:12px">near support (16% of range)</span></td><td class="num">20</td><td class="num">23.56</td><td class="num">26.16</td></tr><tr><td class="num">4</td><td><strong>1299.HK</strong><br><span class="muted" style="font-size:12px">AIA Group</span></td><td class="num">73.15</td><td><div class="gauge" title="sentiment score"><div class="gauge-track"></div><div class="gauge-mid"></div><div class="gauge-dot" style="left:55.8%"></div></div><span class="muted" style="font-size:12px">+0.115</span></td><td><span class="pill" style="color:#5b6470;background:#eef0f3">neutral</span></td><td><div class="pos"><span class="pos-edge">68.00</span><div class="pos-track"><div class="pos-zone"></div><div class="pos-dot" style="left:52.0%"></div></div><span class="pos-edge">77.90</span></div><span class="muted" style="font-size:12px">mid range (52% of range)</span></td><td class="num">17</td><td class="num">68.00</td><td class="num">77.90</td></tr><tr><td class="num">5</td><td><strong>3690.HK</strong><br><span class="muted" style="font-size:12px">Meituan</span></td><td class="num">68.80</td><td><div class="gauge" title="sentiment score"><div class="gauge-track"></div><div class="gauge-mid"></div><div class="gauge-dot" style="left:65.7%"></div></div><span class="muted" style="font-size:12px">+0.314</span></td><td><span class="pill" style="color:#0f7b3f;background:#e6f4ea">bullish</span></td><td><div class="pos"><span class="pos-edge">63.00</span><div class="pos-track"><div class="pos-zone"></div><div class="pos-dot" style="left:55.8%"></div></div><span class="pos-edge">73.40</span></div><span class="muted" style="font-size:12px">mid range (56% of range)</span></td><td class="num">16</td><td class="num">63.00</td><td class="num">73.40</td></tr>
+</table>
+
+<h2>Prediction check</h2>
+<p>Logistic regression on 5 sentiment features, time-based split: 40 train rows, 15 test rows, no shuffle.</p><table style="max-width:560px"><tr><th>Model</th><th class="num">Accuracy</th></tr><tr><td>Logistic regression (test set)</td><td class="num">53.3%</td></tr><tr><td>Naive baseline (always predict down)</td><td class="num">66.7%</td></tr></table><p class="notes" style="margin-top:12px"><strong>Verdict:</strong> model did NOT beat the naive baseline.</p><ul class="notes"><li>only 15 test rows: one extra correct call moves accuracy by 6.7 points, so treat this as a smoke test, not a result</li></ul>
+
+<h2>Ticker detail</h2>
+<div class="detail"><div class="detail-head"><div><strong>0700.HK</strong> <span class="muted">Tencent Holdings</span></div><div><span class="pill" style="color:#5b6470;background:#eef0f3">neutral</span></div></div><svg class="spark" viewBox="0 0 430 64" width="430" height="64" role="img" aria-label="last 30 closes"><polyline fill="none" stroke="#b42318" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="4.0,4.0 18.6,8.3 33.1,41.2 47.7,47.1 62.2,47.1 76.8,50.3 91.3,56.0 105.9,51.1 120.4,36.3 135.0,26.6 149.5,39.0 164.1,45.7 178.6,50.0 193.2,60.0 207.7,53.5 222.3,39.8 236.8,42.2 251.4,39.8 265.9,42.8 280.5,37.4 295.0,45.2 309.6,49.2 324.1,49.8 338.7,51.1 353.2,39.8 367.8,46.3 382.3,24.7 396.9,27.2 411.4,36.6 426.0,41.4"/></svg><div class="detail-grid"><div class="kv"><div class="k">price</div><div class="v">348.20 HKD</div></div><div class="kv"><div class="k">3-day sentiment</div><div class="v">-0.073</div></div><div class="kv"><div class="k">5-day sentiment</div><div class="v">-0.002</div></div><div class="kv"><div class="k">mentions (social / news)</div><div class="v">29 / 10</div></div><div class="kv"><div class="k">support</div><div class="v">334.20</div></div><div class="kv"><div class="k">resistance</div><div class="v">368.00</div></div><div class="kv"><div class="k">to support</div><div class="v">+4.19%</div></div><div class="kv"><div class="k">to resistance</div><div class="v">+5.69%</div></div></div></div><div class="detail"><div class="detail-head"><div><strong>9988.HK</strong> <span class="muted">Alibaba Group</span></div><div><span class="pill" style="color:#0f7b3f;background:#e6f4ea">bullish</span></div></div><svg class="spark" viewBox="0 0 430 64" width="430" height="64" role="img" aria-label="last 30 closes"><polyline fill="none" stroke="#b42318" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="4.0,27.5 18.6,28.9 33.1,60.0 47.7,41.4 62.2,43.4 76.8,49.1 91.3,55.7 105.9,47.1 120.4,8.6 135.0,4.0 149.5,14.9 164.1,19.2 178.6,22.6 193.2,38.8 207.7,33.5 222.3,25.2 236.8,25.2 251.4,28.5 265.9,34.5 280.5,29.2 295.0,38.8 309.6,49.7 324.1,50.4 338.7,54.0 353.2,34.2 367.8,53.7 382.3,38.1 396.9,39.5 411.4,55.7 426.0,57.7"/></svg><div class="detail-grid"><div class="kv"><div class="k">price</div><div class="v">80.90 HKD</div></div><div class="kv"><div class="k">3-day sentiment</div><div class="v">+0.463</div></div><div class="kv"><div class="k">5-day sentiment</div><div class="v">+0.338</div></div><div class="kv"><div class="k">mentions (social / news)</div><div class="v">10 / 10</div></div><div class="kv"><div class="k">support</div><div class="v">80.30</div></div><div class="kv"><div class="k">resistance</div><div class="v">87.90</div></div><div class="kv"><div class="k">to support</div><div class="v">+0.75%</div></div><div class="kv"><div class="k">to resistance</div><div class="v">+8.65%</div></div></div></div><div class="detail"><div class="detail-head"><div><strong>1810.HK</strong> <span class="muted">Xiaomi Corporation</span></div><div><span class="pill" style="color:#0f7b3f;background:#e6f4ea">bullish</span></div></div><svg class="spark" viewBox="0 0 430 64" width="430" height="64" role="img" aria-label="last 30 closes"><polyline fill="none" stroke="#b42318" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="4.0,4.0 18.6,4.4 33.1,15.5 47.7,24.0 62.2,25.2 76.8,35.1 91.3,34.5 105.9,34.1 120.4,22.5 135.0,33.0 149.5,43.3 164.1,50.5 178.6,55.1 193.2,59.2 207.7,57.5 222.3,50.1 236.8,53.0 251.4,56.7 265.9,58.4 280.5,47.8 295.0,48.7 309.6,53.2 324.1,57.9 338.7,57.3 353.2,52.6 367.8,54.9 382.3,52.6 396.9,47.6 411.4,60.0 426.0,59.6"/></svg><div class="detail-grid"><div class="kv"><div class="k">price</div><div class="v">23.98 HKD</div></div><div class="kv"><div class="k">3-day sentiment</div><div class="v">+0.437</div></div><div class="kv"><div class="k">5-day sentiment</div><div class="v">+0.470</div></div><div class="kv"><div class="k">mentions (social / news)</div><div class="v">10 / 10</div></div><div class="kv"><div class="k">support</div><div class="v">23.56</div></div><div class="kv"><div class="k">resistance</div><div class="v">26.16</div></div><div class="kv"><div class="k">to support</div><div class="v">+1.78%</div></div><div class="kv"><div class="k">to resistance</div><div class="v">+9.09%</div></div></div></div><div class="detail"><div class="detail-head"><div><strong>1299.HK</strong> <span class="muted">AIA Group</span></div><div><span class="pill" style="color:#5b6470;background:#eef0f3">neutral</span></div></div><svg class="spark" viewBox="0 0 430 64" width="430" height="64" role="img" aria-label="last 30 closes"><polyline fill="none" stroke="#b42318" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="4.0,4.0 18.6,7.3 33.1,15.7 47.7,24.5 62.2,25.8 76.8,25.8 91.3,29.7 105.9,25.8 120.4,19.0 135.0,23.5 149.5,24.2 164.1,26.8 178.6,15.7 193.2,20.0 207.7,20.6 222.3,11.2 236.8,5.6 251.4,23.5 265.9,38.5 280.5,45.7 295.0,52.2 309.6,60.0 324.1,56.4 338.7,53.8 353.2,51.5 367.8,41.1 382.3,32.0 396.9,31.7 411.4,33.0 426.0,31.3"/></svg><div class="detail-grid"><div class="kv"><div class="k">price</div><div class="v">73.15 HKD</div></div><div class="kv"><div class="k">3-day sentiment</div><div class="v">+0.115</div></div><div class="kv"><div class="k">5-day sentiment</div><div class="v">+0.089</div></div><div class="kv"><div class="k">mentions (social / news)</div><div class="v">7 / 10</div></div><div class="kv"><div class="k">support</div><div class="v">68.00</div></div><div class="kv"><div class="k">resistance</div><div class="v">77.90</div></div><div class="kv"><div class="k">to support</div><div class="v">+7.57%</div></div><div class="kv"><div class="k">to resistance</div><div class="v">+6.49%</div></div></div></div><div class="detail"><div class="detail-head"><div><strong>3690.HK</strong> <span class="muted">Meituan</span></div><div><span class="pill" style="color:#0f7b3f;background:#e6f4ea">bullish</span></div></div><svg class="spark" viewBox="0 0 430 64" width="430" height="64" role="img" aria-label="last 30 closes"><polyline fill="none" stroke="#b42318" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="4.0,11.5 18.6,13.4 33.1,27.3 47.7,32.9 62.2,33.5 76.8,45.3 91.3,60.0 105.9,53.3 120.4,25.7 135.0,19.3 149.5,34.8 164.1,32.9 178.6,41.2 193.2,46.6 207.7,35.3 222.3,26.0 236.8,29.2 251.4,26.2 265.9,4.0 280.5,5.1 295.0,11.8 309.6,19.8 324.1,24.6 338.7,28.4 353.2,18.2 367.8,23.0 382.3,9.1 396.9,6.7 411.4,15.3 426.0,20.6"/></svg><div class="detail-grid"><div class="kv"><div class="k">price</div><div class="v">68.80 HKD</div></div><div class="kv"><div class="k">3-day sentiment</div><div class="v">+0.314</div></div><div class="kv"><div class="k">5-day sentiment</div><div class="v">+0.287</div></div><div class="kv"><div class="k">mentions (social / news)</div><div class="v">6 / 10</div></div><div class="kv"><div class="k">support</div><div class="v">63.00</div></div><div class="kv"><div class="k">resistance</div><div class="v">73.40</div></div><div class="kv"><div class="k">to support</div><div class="v">+9.21%</div></div><div class="kv"><div class="k">to resistance</div><div class="v">+6.69%</div></div></div></div>
+
+<h2>Where the data came from</h2>
+<table style="max-width:820px">
+  <tr><th>Source</th><th>Type</th><th class="num">Items</th><th>Dates</th></tr>
+  <tr><td>LIHKG</td><td>social posts</td><td class="num">8</td><td>2026-12-19 to 2026-12-25</td></tr><tr><td>AAStocks</td><td>social posts</td><td class="num">54</td><td>2026-12-11 to 2026-12-24</td></tr><tr><td>Exa</td><td>news items</td><td class="num">50</td><td>2026-12-18 to 2026-12-29</td></tr>
+</table>
+
+<h2>How these numbers are computed</h2>
+<ul class="notes">
+  <li><strong>Sentiment.</strong> VADER scores each post and headline, then a small
+  Hong Kong finance lexicon scores the Cantonese and Chinese directional terms.
+  The two are blended, and both parts are stored per post so any number can be
+  traced back. VADER alone reads Chinese text as neutral, which is why the lexicon is there.</li>
+  <li><strong>Mentions.</strong> A post counts for a ticker when one of that ticker's
+  keywords appears in its title or body.</li>
+  <li><strong>Sentiment score.</strong> The 3-day figure weights each session by how much
+  chatter it had, so a quiet day counts for less than a loud one.</li>
+  <li><strong>Direction.</strong> Bullish at a score of &gt;= 0.15,
+  bearish at &lt;= -0.15, neutral in between.</li>
+  <li><strong>Support and resistance.</strong> The lowest low and the highest high of the
+  last 20 sessions (rolling low/high).
+  Position is where today's price sits between
+  them, as a percentage. This describes recent price behaviour, it is not a forecast,
+  and it stops being informative once price makes a new high or a new low.</li>
+</ul>
+
+<footer>
+  Built by a Python pipeline. Prices from Yahoo Finance through yfinance. Social data
+  from LIHKG and AAStocks. News from Exa. A research exercise, not investment advice.
+</footer>
+</div>
+</body>
+</html>

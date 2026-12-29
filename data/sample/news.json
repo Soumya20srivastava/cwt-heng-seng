@@ -1,0 +1,272 @@
+[
+  {
+    "source": "exa",
+    "ticker": "3690.HK",
+    "title": "Meituan slips as competition in food delivery intensifies",
+    "url": "https://www.bloomberg.com/markets/hk/2010",
+    "published_at": "2026-12-11T13:00:00+08:00",
+    "snippet": "Meituan slips as competition in food delivery intensifies. Full article on bloomberg.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "bloomberg.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "騰訊遊戲收入勝預期，股價造好",
+    "url": "https://www.hket.com/markets/hk/2020",
+    "published_at": "2026-12-11T15:00:00+08:00",
+    "snippet": "騰訊遊戲收入勝預期，股價造好. Full article on hket.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "hket.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "Tencent shares climb as gaming revenue beats forecasts",
+    "url": "https://www.reuters.com/markets/hk/2000",
+    "published_at": "2026-12-11T17:00:00+08:00",
+    "snippet": "Tencent shares climb as gaming revenue beats forecasts. Full article on reuters.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "reuters.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1810.HK",
+    "title": "Xiaomi EV unit still loss making, analysts note cash burn",
+    "url": "https://www.bloomberg.com/markets/hk/2013",
+    "published_at": "2026-12-12T08:00:00+08:00",
+    "snippet": "Xiaomi EV unit still loss making, analysts note cash burn. Full article on bloomberg.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "bloomberg.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1810.HK",
+    "title": "小米汽車交付創新高",
+    "url": "https://www.aastocks.com/markets/hk/2023",
+    "published_at": "2026-12-12T09:00:00+08:00",
+    "snippet": "小米汽車交付創新高. Full article on aastocks.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "aastocks.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "Tencent cloud unit reports steady growth in enterprise deals",
+    "url": "https://www.hket.com/markets/hk/2003",
+    "published_at": "2026-12-12T11:00:00+08:00",
+    "snippet": "Tencent cloud unit reports steady growth in enterprise deals. Full article on hket.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "hket.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "3690.HK",
+    "title": "美團即時零售擴張，訂單增長強勁",
+    "url": "https://www.scmp.com/markets/hk/2026",
+    "published_at": "2026-12-13T11:00:00+08:00",
+    "snippet": "美團即時零售擴張，訂單增長強勁. Full article on scmp.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "scmp.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "9988.HK",
+    "title": "Alibaba faces fresh antitrust scrutiny over platform fees",
+    "url": "https://www.ft.com/markets/hk/2006",
+    "published_at": "2026-12-13T13:00:00+08:00",
+    "snippet": "Alibaba faces fresh antitrust scrutiny over platform fees. Full article on ft.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "ft.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1299.HK",
+    "title": "AIA downgraded as rate outlook squeezes spreads",
+    "url": "https://www.ft.com/markets/hk/2016",
+    "published_at": "2026-12-13T16:00:00+08:00",
+    "snippet": "AIA downgraded as rate outlook squeezes spreads. Full article on ft.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "ft.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "恒指高開，科技股領漲",
+    "url": "https://www.aastocks.com/markets/hk/2029",
+    "published_at": "2026-12-14T09:00:00+08:00",
+    "snippet": "恒指高開，科技股領漲. Full article on aastocks.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "aastocks.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "3690.HK",
+    "title": "Meituan expands instant retail network into smaller cities",
+    "url": "https://www.scmp.com/markets/hk/2009",
+    "published_at": "2026-12-14T13:00:00+08:00",
+    "snippet": "Meituan expands instant retail network into smaller cities. Full article on scmp.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "scmp.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1299.HK",
+    "title": "Hong Kong stocks slip as property concerns weigh",
+    "url": "https://www.scmp.com/markets/hk/2019",
+    "published_at": "2026-12-14T15:00:00+08:00",
+    "snippet": "Hong Kong stocks slip as property concerns weigh. Full article on scmp.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "scmp.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "3690.HK",
+    "title": "美團外賣補貼戰持續，毛利率受壓",
+    "url": "https://www.hket.com/markets/hk/2022",
+    "published_at": "2026-12-15T10:00:00+08:00",
+    "snippet": "美團外賣補貼戰持續，毛利率受壓. Full article on hket.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "hket.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "China gaming approvals slow, Tencent pipeline in focus",
+    "url": "https://www.bloomberg.com/markets/hk/2002",
+    "published_at": "2026-12-15T15:00:00+08:00",
+    "snippet": "China gaming approvals slow, Tencent pipeline in focus. Full article on bloomberg.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "bloomberg.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1810.HK",
+    "title": "Xiaomi smartphone shipments recover in mainland China",
+    "url": "https://www.counterpointresearch.com/markets/hk/2012",
+    "published_at": "2026-12-15T16:00:00+08:00",
+    "snippet": "Xiaomi smartphone shipments recover in mainland China. Full article on counterpointresearch.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "counterpointresearch.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1299.HK",
+    "title": "AIA Hong Kong sales steady as mainland visitors return",
+    "url": "https://www.scmp.com/markets/hk/2015",
+    "published_at": "2026-12-16T08:00:00+08:00",
+    "snippet": "AIA Hong Kong sales steady as mainland visitors return. Full article on scmp.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "scmp.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "9988.HK",
+    "title": "Alibaba's Taobao campaign lifts quarterly gross merchandise value",
+    "url": "https://www.scmp.com/markets/hk/2005",
+    "published_at": "2026-12-16T12:00:00+08:00",
+    "snippet": "Alibaba's Taobao campaign lifts quarterly gross merchandise value. Full article on scmp.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "scmp.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "騰訊遭下調目標價，監管不明朗",
+    "url": "https://www.aastocks.com/markets/hk/2025",
+    "published_at": "2026-12-16T12:00:00+08:00",
+    "snippet": "騰訊遭下調目標價，監管不明朗. Full article on aastocks.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "aastocks.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "9988.HK",
+    "title": "Southbound flows pick up as mainland funds buy HK tech",
+    "url": "https://www.aastocks.com/markets/hk/2018",
+    "published_at": "2026-12-17T13:00:00+08:00",
+    "snippet": "Southbound flows pick up as mainland funds buy HK tech. Full article on aastocks.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "aastocks.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1299.HK",
+    "title": "友邦股價跌穿支持，息口憂慮",
+    "url": "https://www.hket.com/markets/hk/2028",
+    "published_at": "2026-12-17T15:00:00+08:00",
+    "snippet": "友邦股價跌穿支持，息口憂慮. Full article on hket.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "hket.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "3690.HK",
+    "title": "Meituan delivery orders grow but discounts hit margins",
+    "url": "https://www.reuters.com/markets/hk/2008",
+    "published_at": "2026-12-17T17:00:00+08:00",
+    "snippet": "Meituan delivery orders grow but discounts hit margins. Full article on reuters.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "reuters.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1810.HK",
+    "title": "Xiaomi EV deliveries hit a monthly record",
+    "url": "https://www.reuters.com/markets/hk/2011",
+    "published_at": "2026-12-18T09:00:00+08:00",
+    "snippet": "Xiaomi EV deliveries hit a monthly record. Full article on reuters.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "reuters.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "9988.HK",
+    "title": "阿里巴巴雲業務重組，市場觀望",
+    "url": "https://www.aastocks.com/markets/hk/2021",
+    "published_at": "2026-12-18T13:00:00+08:00",
+    "snippet": "阿里巴巴雲業務重組，市場觀望. Full article on aastocks.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "aastocks.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "Tencent buyback programme expanded for the fourth quarter",
+    "url": "https://www.scmp.com/markets/hk/2001",
+    "published_at": "2026-12-18T16:00:00+08:00",
+    "snippet": "Tencent buyback programme expanded for the fourth quarter. Full article on scmp.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "scmp.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "9988.HK",
+    "title": "Alibaba restructures cloud division amid margin pressure",
+    "url": "https://www.reuters.com/markets/hk/2004",
+    "published_at": "2026-12-19T09:00:00+08:00",
+    "snippet": "Alibaba restructures cloud division amid margin pressure. Full article on reuters.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "reuters.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1299.HK",
+    "title": "友邦新業務價值增長，獲大行看好",
+    "url": "https://www.hket.com/markets/hk/2024",
+    "published_at": "2026-12-19T10:00:00+08:00",
+    "snippet": "友邦新業務價值增長，獲大行看好. Full article on hket.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "hket.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1299.HK",
+    "title": "AIA new business value rises on mainland demand",
+    "url": "https://www.reuters.com/markets/hk/2014",
+    "published_at": "2026-12-19T13:00:00+08:00",
+    "snippet": "AIA new business value rises on mainland demand. Full article on reuters.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "reuters.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "0700.HK",
+    "title": "Hang Seng Index ends higher on tech strength",
+    "url": "https://www.hket.com/markets/hk/2017",
+    "published_at": "2026-12-20T11:00:00+08:00",
+    "snippet": "Hang Seng Index ends higher on tech strength. Full article on hket.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "hket.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "1810.HK",
+    "title": "小米手機出貨回升，市佔率改善",
+    "url": "https://www.aastocks.com/markets/hk/2027",
+    "published_at": "2026-12-20T13:00:00+08:00",
+    "snippet": "小米手機出貨回升，市佔率改善. Full article on aastocks.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "aastocks.com"
+  },
+  {
+    "source": "exa",
+    "ticker": "9988.HK",
+    "title": "Alibaba extends share repurchase, signalling confidence",
+    "url": "https://www.aastocks.com/markets/hk/2007",
+    "published_at": "2026-12-20T17:00:00+08:00",
+    "snippet": "Alibaba extends share repurchase, signalling confidence. Full article on aastocks.com. (Synthetic sample text for the offline demo run.)",
+    "domain": "aastocks.com"
+  }
+]

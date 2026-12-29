@@ -1,0 +1,64 @@
+
+[1/9] config  (resolve the config file and .env)
+------------------------------------------------------------------------
+  done in 0.02s
+
+[2/9] fetch_social  (LIHKG + AAStocks posts)
+------------------------------------------------------------------------
+  done in 45.02s
+
+[3/9] fetch_news  (Exa news search)
+------------------------------------------------------------------------
+  done in 30.93s
+
+[4/9] fetch_prices  (yfinance daily prices)
+------------------------------------------------------------------------
+  done in 46.98s
+
+[5/9] score_sentiment  (score every text)
+------------------------------------------------------------------------
+  done in 0.50s
+
+[6/9] align  (text and price on one row per ticker-day)
+------------------------------------------------------------------------
+  done in 0.61s
+
+[7/9] extract_signals  (per-ticker signals, support and resistance)
+------------------------------------------------------------------------
+  done in 0.18s
+
+[8/9] predict  (logistic regression against a naive baseline)
+------------------------------------------------------------------------
+  done in 0.71s
+
+[9/9] report  (self-contained HTML report)
+------------------------------------------------------------------------
+  done in 0.27s
+
+========================================================================
+  Finished
+========================================================================
+  config             0.02s
+  fetch_social      45.02s
+  fetch_news        30.93s
+  fetch_prices      46.98s
+  score_sentiment    0.50s
+  align              0.61s
+  extract_signals    0.18s
+  predict            0.71s
+  report             0.27s
+  TOTAL            125.24s
+
+Outputs:
+  report          reports/report.html
+  prediction      reports/prediction.json
+  signals         data/processed/signals.json
+  aligned data    data/processed/aligned_daily.csv
+
+Open the report:
+  Linux / WSL :  explorer.exe reports/report.html
+  macOS       :  open reports/report.html
+  Windows     :  start reports\report.html
+
+exit: ok
+timings: config 0.02s, fetch_social 45.02s, fetch_news 30.93s, fetch_prices 46.98s, score_sentiment 0.50s, align 0.61s, extract_signals 0.18s, predict 0.71s, report 0.27s

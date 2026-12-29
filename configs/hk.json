@@ -1,0 +1,71 @@
+{
+  "exchange": "HK",
+  "exchange_name": "Hong Kong Stock Exchange (HKEX)",
+  "market_suffix": ".HK",
+  "implemented": true,
+  "language": "zh-HK",
+  "timezone": "Asia/Hong_Kong",
+  "currency": "HKD",
+  "lookback_days": 10,
+  "price_history_days": 180,
+  "tickers": [
+    {
+      "ticker": "0700.HK",
+      "name": "Tencent Holdings",
+      "keywords": ["騰訊", "腾讯", "Tencent", "0700", "700"]
+    },
+    {
+      "ticker": "9988.HK",
+      "name": "Alibaba Group",
+      "keywords": ["阿里巴巴", "阿里", "Alibaba", "9988", "BABA"]
+    },
+    {
+      "ticker": "3690.HK",
+      "name": "Meituan",
+      "keywords": ["美團", "美团", "Meituan", "3690"]
+    },
+    {
+      "ticker": "1810.HK",
+      "name": "Xiaomi Corporation",
+      "keywords": ["小米", "Xiaomi", "1810"]
+    },
+    {
+      "ticker": "1299.HK",
+      "name": "AIA Group",
+      "keywords": ["友邦", "AIA", "1299"]
+    }
+  ],
+  "sources": {
+    "social": ["lihkg", "aastocks"],
+    "news": ["exa"],
+
+"apify_input": {
+  "mode": "search",
+  "keywords": ["騰訊", "阿里巴巴", "美團", "小米", "友邦"],
+  "order": "desc_reply_time",
+  "dateFrom": "10d",
+  "maxItems": 40
+},
+    "aastocks": {
+      "url_template": "http://www.aastocks.com/tc/stocks/forum/hot.aspx?page={page}",
+      "max_pages": 3,
+      "item_selector": "div.forum_list_item, tr.forum_row, li.thread",
+      "title_selector": "a.title, a.subject",
+      "body_selector": "div.msg, div.content, td.reply"
+    }
+  },
+  "support_resistance": {
+    "method": "rolling_high_low",
+    "window": 20
+  },
+  "sentiment": {
+    "backend": "vader",
+    "lexicon_boost": true
+  },
+  "prediction": {
+    "train_fraction": 0.7,
+    "learning_rate": 0.35,
+    "iterations": 4000,
+    "l2": 0.01
+  }
+}

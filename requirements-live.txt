@@ -1,0 +1,3 @@
+
+apify-client>=1.6
+exa-py>=1.0

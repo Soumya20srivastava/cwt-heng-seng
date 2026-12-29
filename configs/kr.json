@@ -1,0 +1,58 @@
+{
+  "_status": "shape-only",
+  "_note": "Korean path. The config shape is here so the design generalises, but the fetchers in this kit are written for Hong Kong (LIHKG, AAStocks). Running run_all.py with this file stops with an explanation rather than pretending to work. See README, 'Adding a second exchange'.",
+  "exchange": "KR",
+  "exchange_name": "Korea Exchange (KRX)",
+  "market_suffix": ".KS",
+  "implemented": false,
+  "language": "ko-KR",
+  "timezone": "Asia/Seoul",
+  "currency": "KRW",
+  "lookback_days": 10,
+  "price_history_days": 180,
+  "tickers": [
+    {
+      "ticker": "005930.KS",
+      "name": "Samsung Electronics",
+      "keywords": ["삼성전자", "삼성", "Samsung", "005930"]
+    },
+    {
+      "ticker": "000660.KS",
+      "name": "SK Hynix",
+      "keywords": ["SK하이닉스", "하이닉스", "Hynix", "000660"]
+    },
+    {
+      "ticker": "035420.KS",
+      "name": "NAVER",
+      "keywords": ["네이버", "NAVER", "035420"]
+    },
+    {
+      "ticker": "035720.KS",
+      "name": "Kakao",
+      "keywords": ["카카오", "Kakao", "035720"]
+    },
+    {
+      "ticker": "373220.KS",
+      "name": "LG Energy Solution",
+      "keywords": ["LG에너지솔루션", "엘지에너지", "373220"]
+    }
+  ],
+  "sources": {
+    "social": ["naver_cafe", "dcinside"],
+    "news": ["exa"]
+  },
+  "support_resistance": {
+    "method": "rolling_high_low",
+    "window": 20
+  },
+  "sentiment": {
+    "backend": "vader",
+    "lexicon_boost": true
+  },
+  "prediction": {
+    "train_fraction": 0.7,
+    "learning_rate": 0.35,
+    "iterations": 4000,
+    "l2": 0.01
+  }
+}
