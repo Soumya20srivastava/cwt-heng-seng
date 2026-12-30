@@ -5,49 +5,49 @@
 
 [2/9] fetch_social  (LIHKG + AAStocks posts)
 ------------------------------------------------------------------------
-  done in 45.02s
+  done in 382.24s
 
 [3/9] fetch_news  (Exa news search)
 ------------------------------------------------------------------------
-  done in 30.93s
+  done in 25.89s
 
 [4/9] fetch_prices  (yfinance daily prices)
 ------------------------------------------------------------------------
-  done in 46.98s
+  done in 259.27s
 
 [5/9] score_sentiment  (score every text)
 ------------------------------------------------------------------------
-  done in 0.50s
+  done in 0.56s
 
 [6/9] align  (text and price on one row per ticker-day)
 ------------------------------------------------------------------------
-  done in 0.61s
+  done in 0.35s
 
 [7/9] extract_signals  (per-ticker signals, support and resistance)
 ------------------------------------------------------------------------
-  done in 0.18s
+  done in 0.19s
 
 [8/9] predict  (logistic regression against a naive baseline)
 ------------------------------------------------------------------------
-  done in 0.71s
+  done in 0.28s
 
 [9/9] report  (self-contained HTML report)
 ------------------------------------------------------------------------
-  done in 0.27s
+  done in 0.14s
 
 ========================================================================
   Finished
 ========================================================================
   config             0.02s
-  fetch_social      45.02s
-  fetch_news        30.93s
-  fetch_prices      46.98s
-  score_sentiment    0.50s
-  align              0.61s
-  extract_signals    0.18s
-  predict            0.71s
-  report             0.27s
-  TOTAL            125.24s
+  fetch_social     382.24s
+  fetch_news        25.89s
+  fetch_prices     259.27s
+  score_sentiment    0.56s
+  align              0.35s
+  extract_signals    0.19s
+  predict            0.28s
+  report             0.14s
+  TOTAL            668.96s
 
 Outputs:
   report          reports/report.html
@@ -61,4 +61,4 @@ Open the report:
   Windows     :  start reports\report.html
 
 exit: ok
-timings: config 0.02s, fetch_social 45.02s, fetch_news 30.93s, fetch_prices 46.98s, score_sentiment 0.50s, align 0.61s, extract_signals 0.18s, predict 0.71s, report 0.27s
+timings: config 0.02s, fetch_social 382.24s, fetch_news 25.89s, fetch_prices 259.27s, score_sentiment 0.56s, align 0.35s, extract_signals 0.19s, predict 0.28s, report 0.14s

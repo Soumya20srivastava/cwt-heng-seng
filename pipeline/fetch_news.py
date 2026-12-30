@@ -75,11 +75,14 @@ def _live(cfg: dict) -> list[dict]:
 
 
 def run(cfg: dict) -> dict:
+    origin = "live"
+    status = "live"
     if cfg["live"]:
         log("  exa: live")
         items = _live(cfg)
     else:
         log("  exa: bundled sample")
+        origin, status = "sample", "sample"
         items = _sample()
 
     tickers = {t["ticker"] for t in cfg["tickers"]}
@@ -92,6 +95,7 @@ def run(cfg: dict) -> dict:
             continue
         item = dict(item)
         item["ticker"] = ticker
+        item["origin"] = origin
         cleaned.append(item)
 
     utils.save_json(OUTPUT, cleaned)
@@ -99,6 +103,24 @@ def run(cfg: dict) -> dict:
     log(f"    items        : {len(cleaned)}  -> {utils.rel(OUTPUT)}")
     if dates:
         log(f"    date range   : {dates[0]} to {dates[-1]}")
+
+    note = ""
+    if not cleaned:
+        status = "unavailable"
+        note = "Exa returned no news items for these tickers"
+        log(f"  ! exa: unavailable - {note}")
+    utils.record_source_status(
+        "exa",
+        label="Exa",
+        kind="news items",
+        status=status,
+        origin=origin,
+        items=len(cleaned),
+        note=note,
+        first_date=dates[0] if dates else "",
+        last_date=dates[-1] if dates else "",
+        output=utils.rel(OUTPUT),
+    )
     return {
         "items": len(cleaned),
         "first_date": dates[0] if dates else "",

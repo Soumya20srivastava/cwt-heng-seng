@@ -10,51 +10,43 @@
   "model": "logistic regression (numpy, L2)",
   "split": {
     "type": "time-based, no shuffle",
-    "train_rows": 40,
-    "test_rows": 15,
+    "train_rows": 10,
+    "test_rows": 5,
     "train_dates": [
-      "2026-12-11",
-      "2026-12-14",
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-21",
-      "2026-12-22"
-    ],
-    "test_dates": [
-      "2026-12-23",
       "2026-12-24",
       "2026-12-28"
+    ],
+    "test_dates": [
+      "2026-12-29"
     ]
   },
   "results": {
-    "model_accuracy": 0.5333,
-    "naive_baseline_accuracy": 0.6667,
+    "model_accuracy": 0.2,
+    "naive_baseline_accuracy": 0.0,
     "naive_baseline_rule": "always predict down",
-    "difference": -0.1333,
-    "train_accuracy": 0.55,
-    "test_up_rate": 0.3333,
-    "precision_up": 0.25,
+    "difference": 0.2,
+    "train_accuracy": 0.9,
+    "test_up_rate": 1.0,
+    "precision_up": 1.0,
     "recall_up": 0.2,
     "confusion": {
       "tp": 1,
-      "fp": 3,
-      "tn": 7,
+      "fp": 0,
+      "tn": 0,
       "fn": 4
     }
   },
   "coefficients_standardised": {
-    "mean_sentiment": -0.2315,
-    "log_mentions": 0.0934,
-    "sentiment_weighted": 0.2905,
-    "net_label_ratio": -0.5228,
-    "ret_1d": -0.5791
+    "mean_sentiment": -1.5474,
+    "log_mentions": 0.4271,
+    "sentiment_weighted": -1.5474,
+    "net_label_ratio": -0.5276,
+    "ret_1d": -0.3073
   },
-  "verdict": "model did NOT beat the naive baseline",
+  "verdict": "model beat the naive baseline",
   "warnings": [
-    "only 15 test rows: one extra correct call moves accuracy by 6.7 points, so treat this as a smoke test, not a result"
+    "only 5 test rows: one extra correct call moves accuracy by 20.0 points, so treat this as a smoke test, not a result"
   ],
-  "generated_at": "2026-12-29T09:26:17+00:00",
+  "generated_at": "2026-12-30T08:48:57+00:00",
   "mode": "live"
 }

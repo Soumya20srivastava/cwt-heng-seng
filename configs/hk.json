@@ -51,7 +51,14 @@
       "max_pages": 3,
       "item_selector": "div.forum_list_item, tr.forum_row, li.thread",
       "title_selector": "a.title, a.subject",
-      "body_selector": "div.msg, div.content, td.reply"
+      "body_selector": "div.msg, div.content, td.reply",
+      "post_url_selector": "a.title, a.subject",
+      "time_selectors": ["span.time", "span.date", "td.date", "div.meta span", "time"],
+      "post_time_selectors": ["time", "span.post_time", "span.publish_time", "div.post_info",
+                              "meta[property='article:published_time']", "meta[itemprop='datePublished']"],
+      "post_time_regex": "",
+      "post_page_max_fetches": 25,
+      "post_page_delay_seconds": 0.5
     }
   },
   "support_resistance": {

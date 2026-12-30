@@ -95,6 +95,50 @@ def save_json(path: Path, payload) -> Path:
     return path
 
 
+# ---------------------------------------------------------------------------
+# Per-source fetch status.
+#
+# Every fetch stage records what it actually got, so the report can say which
+# sources were live, which were sample data and which were not available. This
+# is what stops a bundled sample file being mistaken for a live result.
+# status is one of: "live", "sample", "unavailable".
+# ---------------------------------------------------------------------------
+STATUS_FILE = DATA_PROCESSED / "source_status.json"
+
+
+def reset_source_status(mode: str) -> None:
+    """Start a fresh status file at the beginning of a run."""
+    from datetime import datetime, timezone
+
+    save_json(
+        STATUS_FILE,
+        {
+            "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
+            "mode": mode,
+            "sources": {},
+        },
+    )
+
+
+def record_source_status(key: str, **fields) -> None:
+    """Merge one source's outcome into the run's status file."""
+    payload = load_source_status()
+    payload.setdefault("sources", {})[key] = fields
+    save_json(STATUS_FILE, payload)
+
+
+def load_source_status() -> dict:
+    """Read the run's status file. Missing file is not an error."""
+    if not STATUS_FILE.exists():
+        return {"sources": {}}
+    try:
+        payload = load_json(STATUS_FILE)
+    except Exception:
+        return {"sources": {}}
+    payload.setdefault("sources", {})
+    return payload
+
+
 def log(message: str = "") -> None:
     print(message, flush=True)
 

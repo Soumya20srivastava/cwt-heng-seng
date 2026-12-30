@@ -61,11 +61,20 @@ def run(cfg: dict) -> dict:
     unmapped = 0
     for item in items:
         stamp = (item.get("created_at") or item.get("published_at") or "")[:10]
+        if not stamp:
+            unmapped += 1
+            continue
         try:
-            day = pd.to_datetime(stamp).date()
+            parsed = pd.to_datetime(stamp)
         except Exception:
             unmapped += 1
             continue
+        # An empty or unreadable date parses to NaT, and NaT cannot be compared
+        # with a date. Count it as unmapped instead of letting it crash the run.
+        if pd.isna(parsed):
+            unmapped += 1
+            continue
+        day = parsed.date()
         session = session_for(item["ticker"], day)
         if session is None:
             unmapped += 1

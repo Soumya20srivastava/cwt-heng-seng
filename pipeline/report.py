@@ -261,6 +261,51 @@ def build(signals_payload: dict, sentiment_meta: dict, align_meta: dict,
             "re-run to produce the version you report on.</div>"
         )
 
+    # The price stage records what it could not fetch, and where the rest came from.
+    # Tickers with no prices are absent from every table below, so the report has to
+    # say so rather than quietly showing only the ones that worked.
+    failed_prices: list[dict] = []
+    fallback_prices: list[str] = []
+    failures_path = utils.DATA_PROCESSED / "price_failures.json"
+    if failures_path.exists():
+        try:
+            price_meta = utils.load_json(failures_path)
+        except Exception:
+            price_meta = {}
+        failed_prices = price_meta.get("failed") or []
+        fallback_prices = price_meta.get("fallback_source") or []
+
+    ticker_badge = f"{len(signals)} tickers"
+    price_notice = ""
+    if failed_prices:
+        ticker_badge = f"{len(signals)} of {len(failed_prices) + len(signals)} tickers"
+        listed = ", ".join(
+            f'{esc(f.get("name") or f["ticker"])} ({esc(f["ticker"])})' for f in failed_prices
+        )
+        reasons = "".join(
+            f'<li><code>{esc(f["ticker"])}</code>: {esc(f.get("reason", "no reason recorded"))}</li>'
+            for f in failed_prices
+        )
+        price_notice = (
+            '<div class="notice"><strong>No price data for '
+            f'{len(failed_prices)} of {len(failed_prices) + len(signals)} tickers.</strong> '
+            f'{listed} returned no daily prices, so they are missing from every table '
+            "in this report. That is a failed price fetch on this run, not a delisting "
+            "and not a view that these stocks cannot be traded. Reasons reported by the "
+            f"price stage:<ul class=\"notes\" style=\"margin:8px 0 0\">{reasons}</ul>"
+            "Re-run to retry them: <code>python run_all.py --stages "
+            "fetch_prices,align,extract_signals,report</code></div>"
+        )
+    if fallback_prices:
+        price_notice += (
+            '<div class="notice" style="border-left-color:#1f3a5f;background:#eef2f7">'
+            "<strong>Some prices came from a second source.</strong> Yahoo did not answer "
+            f'for {", ".join(esc(t) for t in fallback_prices)}, so those bars come from '
+            "Eastmoney's public HKEX K-line feed instead. Daily open, high, low, close and "
+            "volume, unadjusted, the same convention as Yahoo's. Nothing else in this "
+            "report changes.</div>"
+        )
+
     prov_rows = "".join(
         "<tr>"
         f"<td>{esc(p['source'])}</td>"
@@ -289,13 +334,14 @@ def build(signals_payload: dict, sentiment_meta: dict, align_meta: dict,
   <div class="badges">
     {mode_badge}
     <span class="badge">prices as of {esc(meta['as_of'])}</span>
-    <span class="badge">{len(signals)} tickers</span>
+    <span class="badge">{esc(ticker_badge)}</span>
     <span class="badge">{esc(align_meta.get('mentions',''))}</span>
     <span class="badge">sentiment: {esc(sentiment_meta.get('backend',''))}</span>
     <span class="badge">generated {esc(meta['generated_at'])}</span>
   </div>
 </header>
 {notice}
+{price_notice}
 <h2>At a glance</h2>
 <div class="cards">{''.join(cards)}</div>
 
@@ -341,7 +387,8 @@ def build(signals_payload: dict, sentiment_meta: dict, align_meta: dict,
 </ul>
 
 <footer>
-  Built by a Python pipeline. Prices from Yahoo Finance through yfinance. Social data
+  Built by a Python pipeline. Prices from Yahoo Finance's chart API, with Eastmoney's K-line feed as a
+  fallback. Social data
   from LIHKG and AAStocks. News from Exa. A research exercise, not investment advice.
 </footer>
 </div>

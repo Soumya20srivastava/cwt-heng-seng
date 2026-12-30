@@ -21,7 +21,7 @@ For each of five HKEX tickers it answers three questions:
 | | |
 |---|---|
 | Tickers | 0700.HK Tencent, 9988.HK Alibaba, 1810.HK Xiaomi, 1299.HK AIA, 3690.HK Meituan |
-| Social sources | LIHKG and the AAStocks discussion forum |
+| Social sources | LIHKG, and the AAStocks discussion forum while its page exists |
 | News source | Exa news search |
 | Prices | Daily OHLC via yfinance, 180 calendar days of history |
 | Window | 10 trading days of posts |
@@ -137,8 +137,9 @@ no network, which is useful for checking a change without spending anything.
 | `data/processed/signals.json` | One signal record per ticker |
 | `data/processed/aligned_daily.csv` | The aligned daily table the model trains on |
 
-The report carries a banner when it was built from sample data, so a sample run
-can never be mistaken for a real one.
+The report carries a banner when it was built from sample data, and a status per
+source in the provenance table, so a sample run and a partly live run both say so
+in the report itself rather than only in the console.
 
 ## Results
 
@@ -152,9 +153,28 @@ data. Ten trading days is enough to demonstrate the method end to end, not enoug
 to conclude that sentiment predicts anything. The honest reading is stated in the
 report rather than hidden.
 
-LIHKG rate-limits unauthenticated scraping and blocked a share of the searches on
-this run, so most of the aligned posts came from AAStocks and the news side. The
-pipeline logs item counts per source so the mix is visible rather than assumed.
+Two things about that run are worth stating plainly, because a report that
+overstates its own inputs is worse than no report.
+
+AAStocks' public discussion forum is gone: the URL in `configs/hk.json` now
+redirects to AAStocks' "page not found" page. It also never worked properly
+before that. The fetcher left each post's `created_at` empty, and the align stage
+maps a post to a trading session by its date, so a live AAStocks post could not
+have been placed on the timeline even if one had been fetched. Both are fixed:
+the fetcher now reads the post's own timestamp off the page, and a post with no
+readable timestamp is dropped rather than dated by guesswork. Because the forum
+page is gone, the source is now reported as **unavailable** for the run.
+
+The pipeline used to fill that hole with `data/sample/social_aastocks.json`
+without saying so, which is how a live run came to carry a green LIVE DATA
+badge while 54 of its 112 aligned posts were bundled sample text. That fallback
+is gone. Every fetch stage records what it actually got, and the report shows a
+status per source (live, sample, unavailable) plus a headline badge for the real
+mix, so a sample file can no longer pass as a live fetch.
+
+LIHKG also rate-limits unauthenticated scraping, so the number of live posts per
+run moves around. The pipeline logs item counts per source, and the report's
+provenance table repeats them, so the mix is visible rather than assumed.
 
 ## What I would add with more time
 
